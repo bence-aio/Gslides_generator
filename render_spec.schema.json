@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Render Spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "theme", "rules", "slides"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette", "title_font_size", "body_font_size", "chart_body_font_size", "heading_font_family", "body_font_family"],
+      "properties": {
+        "palette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bg", "surface", "text", "muted", "accent"],
+          "properties": {
+            "bg": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" },
+            "surface": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" },
+            "text": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" },
+            "muted": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" },
+            "accent": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6})$" }
+          }
+        },
+        "title_font_size": { "type": "integer", "minimum": 16, "maximum": 56 },
+        "body_font_size": { "type": "integer", "minimum": 10, "maximum": 28 },
+        "chart_body_font_size": { "type": "integer", "minimum": 10, "maximum": 24 },
+        "heading_font_family": { "type": "string", "minLength": 1 },
+        "body_font_family": { "type": "string", "minLength": 1 }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_bullets_default", "max_bullets_with_chart", "max_words_per_bullet_default", "max_words_per_bullet_with_chart", "prefer_templates"],
+      "properties": {
+        "max_bullets_default": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "max_bullets_with_chart": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "max_words_per_bullet_default": { "type": "integer", "minimum": 4, "maximum": 20 },
+        "max_words_per_bullet_with_chart": { "type": "integer", "minimum": 4, "maximum": 16 },
+        "prefer_templates": { "type": "boolean" }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slide_id", "layout_variant", "text_density", "visual_priority", "background_style", "body_font_size", "title_font_size", "text_budget", "zones", "chart_policy"],
+        "properties": {
+          "slide_id": { "type": "string" },
+          "layout_variant": { "type": "string", "enum": ["title", "section", "body", "two_columns", "chart_right_text_left", "chart_left_text_right"] },
+          "text_density": { "type": "string", "enum": ["low", "medium", "high"] },
+          "visual_priority": { "type": "string", "enum": ["low", "medium", "high"] },
+          "background_style": { "type": "string", "enum": ["flat", "soft_gradient", "accent_band"] },
+          "body_font_size": { "type": "integer", "minimum": 10, "maximum": 28 },
+          "title_font_size": { "type": "integer", "minimum": 16, "maximum": 56 },
+          "text_budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_bullets", "max_words_per_bullet"],
+            "properties": {
+              "max_bullets": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "max_words_per_bullet": { "type": "integer", "minimum": 4, "maximum": 20 }
+            }
+          },
+          "zones": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "body", "visual"],
+            "properties": {
+              "title": { "$ref": "#/$defs/rect" },
+              "body": { "$ref": "#/$defs/rect" },
+              "visual": { "$ref": "#/$defs/rect" }
+            }
+          },
+          "chart_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["enabled", "placement", "max_charts"],
+            "properties": {
+              "enabled": { "type": "boolean" },
+              "placement": { "type": "string", "enum": ["left", "right", "center"] },
+              "max_charts": { "type": "integer", "minimum": 0, "maximum": 6 }
+            }
+          },
+          "icon_chip": {
+            "type": ["string", "null"],
+            "maxLength": 6
+          },
+          "decoration_variant": {
+            "type": "string",
+            "enum": ["none", "corner_blob", "side_card", "accent_line"]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "minimum": 1 },
+        "h": { "type": "number", "minimum": 1 }
+      }
+    }
+  }
+}
